@@ -181,7 +181,7 @@ MiniFASNetV2 detects 2D spoofing artifacts. Achieves <0.5% BPCER at <2% APCER on
 the OULU-NPU dataset.
 
 ```powershell
-# Enable liveness in .env.local
+# Enable liveness in .env
 LIVENESS_CHECK_ENABLED=true
 # Then: pip install deepface
 .\venv\Scripts\python.exe -m pip install deepface
@@ -236,7 +236,7 @@ AdaFace (Kim et al., CVPR 2022) outperforms ArcFace on hard samples (low quality
 low light, partial occlusion) -- exactly the conditions found in surveillance scenarios.
 
 ```python
-# Drop-in replacement: change MODEL_NAME in .env.local
+# Drop-in replacement: change MODEL_NAME in .env
 # MODEL_NAME=adaface_ir50_webface4m
 # Download the ONNX model from official AdaFace repo and place in INSIGHTFACE_ROOT
 ```
@@ -407,8 +407,8 @@ Subscribe a consumer to `auth.audit`:
 # 1. Start infrastructure
 docker compose up -d
 
-# 2. Load env
-Get-Content .env.local | ForEach-Object {
+# 2. Load env (first time only, run: Copy-Item .env.example .env)
+Get-Content .env | ForEach-Object {
     if ($_ -match '^\s*([^#][^=]+)=(.*)$') {
         [System.Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim())
     }

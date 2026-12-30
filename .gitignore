@@ -20,7 +20,8 @@ ENV/
 
 # ── Environment / secrets ──────────────────────────────────────────────────────
 .env
-# .env.local is the safe template — DO commit it; real .env is excluded above
+.env.local
+# .env.example is the safe template: commit it, never the real files above
 
 # ── Data / model weights ───────────────────────────────────────────────────────
 data/
